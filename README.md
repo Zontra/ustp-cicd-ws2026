@@ -1,5 +1,11 @@
 # Vector Blocks
 
+[![Build](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/build.yml/badge.svg?branch=main&event=push)](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/build.yml)
+[![Publish](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/publish.yml/badge.svg)](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/publish.yml)
+[![Release](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/release.yml/badge.svg)](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/release.yml)
+
+[Play Tetris on GitHub Pages](https://zontra.github.io/ustp-cicd-ws2026/)
+
 A polished, browser-playable Tetris game built with TypeScript. Stack pieces, clear lines, and see how long you can keep the board alive.
 
 ## Run locally
@@ -14,6 +20,12 @@ Vite prints a local URL where you can play. To create and preview a production b
 ```sh
 npm run build
 npm run preview
+```
+
+## Run unit tests
+
+```bash
+node --experimental-strip-types --test tests/game-logic.test.mjs
 ```
 
 ## How to play
