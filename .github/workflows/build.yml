@@ -11,8 +11,13 @@ permissions:
 
 jobs:
   build:
-    name: Build
-    runs-on: ubuntu-latest
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
 
     steps:
       - name: Checkout repository
@@ -27,11 +32,35 @@ jobs:
         run: npm ci
 
       - name: Build project
+        id: build_step
         run: npm run build
 
+      - name: Run unit tests and measure coverage
+        id: unit_tests
+        run: |
+          node -e "require('node:fs').mkdirSync('test-results', { recursive: true })"
+          node --experimental-strip-types --test --experimental-test-coverage --test-coverage-include=src/game-logic.ts --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=test-results/junit.xml --test-reporter=lcov --test-reporter-destination=test-results/lcov.info tests/game-logic.test.mjs
+
       - name: Upload build artifacts
+        if: ${{ !cancelled() && steps.build_step.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: tetris-web-app
+          name: tetris-web-app-${{ matrix.os }}
           path: dist/
+          if-no-files-found: error
+
+      - name: Upload test results
+        if: ${{ !cancelled() && (steps.unit_tests.outcome == 'success' || steps.unit_tests.outcome == 'failure') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.os }}
+          path: test-results/junit.xml
+          if-no-files-found: error
+
+      - name: Upload code coverage
+        if: ${{ !cancelled() && (steps.unit_tests.outcome == 'success' || steps.unit_tests.outcome == 'failure') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-${{ matrix.os }}
+          path: test-results/lcov.info
           if-no-files-found: error
