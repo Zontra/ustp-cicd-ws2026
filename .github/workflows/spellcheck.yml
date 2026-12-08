@@ -1,0 +1,26 @@
+name: Spellcheck
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  spellcheck:
+    name: Spellcheck
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Check spelling
+        uses: streetsidesoftware/cspell-action@v8
+        with:
+          files: "**/*.md"
+          config: "cspell.json"
+          strict: true
+          incremental_files_only: false
+          check_dot_files: true
+          inline: error
