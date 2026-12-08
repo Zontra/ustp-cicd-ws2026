@@ -1,0 +1,25 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "vscode",
+    "Tetris",
+    "USTP",
+    "Zontra",
+    "Vite",
+    "TypeScript",
+    "Dependabot",
+    "npm",
+    "lcov",
+    "junit",
+    "codeowners",
+    "cspell",
+    "cicd",
+    "github"
+  ],
+  "ignorePaths": [
+    "node_modules/**",
+    "dist/**",
+    "test-results/**"
+  ]
+}
