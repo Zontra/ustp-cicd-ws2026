@@ -3,6 +3,7 @@
 [![Build](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/build.yml/badge.svg?branch=main&event=push)](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/build.yml)
 [![Publish](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/publish.yml/badge.svg)](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/publish.yml)
 [![Release](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/release.yml/badge.svg)](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/release.yml)
+[![Spellcheck](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/spellcheck.yml/badge.svg)](https://github.com/Zontra/ustp-cicd-ws2026/actions/workflows/spellcheck.yml)
 
 [Play Tetris on GitHub Pages](https://zontra.github.io/ustp-cicd-ws2026/)
 
